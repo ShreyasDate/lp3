@@ -15,6 +15,7 @@ export function proxy(request: NextRequest) {
 
   const parts = pathname.split("/").filter(Boolean);
   if (parts[0] === "ps" && parts.length === 1) return NextResponse.redirect(new URL("/", request.url));
+  if (parts[0] === "data" && parts.length === 1) return NextResponse.redirect(new URL("/#datasets", request.url));
   const p = parts[0] ? findPractical(parts[0]) : undefined;
   if (p && (parts[0] !== p.slug || parts.length > 1)) {
     const hash = parts[1]?.toLowerCase() === "viva" ? "#viva" : "";

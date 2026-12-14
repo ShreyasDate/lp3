@@ -1,6 +1,7 @@
 import { CurlHint } from "@/components/curl-hint";
 import { Explorer, type Item } from "@/components/explorer";
-import { getCode, groups, practicals } from "@/data/practicals";
+import { DatasetCard } from "@/components/dataset-card";
+import { datasets, getCode, groups, practicals } from "@/data/practicals";
 
 const notes = { list: null, pdf: "From PDF write-up", syllabus: "Syllabus extra" } as const;
 
@@ -44,7 +45,8 @@ export default function Home() {
             ["", "numbered list"],
             ["/ps", "full problem statements"],
             ["/1", "code, copied to clipboard"],
-            ["/1/viva", "steps and viva"],
+            ["/1/viva", "steps, output and viva"],
+            ["/data", "datasets"],
           ]}
         />
       </div>
@@ -52,6 +54,25 @@ export default function Home() {
       <div className="mt-12">
         <Explorer items={items} />
       </div>
+
+      <section id="datasets" aria-labelledby="h-datasets" className="mt-16 scroll-mt-8">
+        <h2 id="h-datasets" className="mb-3 flex items-center gap-2 text-[13px] font-medium text-muted">
+          Datasets
+          <span className="tabular-nums text-faint">{datasets.length}</span>
+        </h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          {datasets.map((d) => (
+            <DatasetCard
+              key={d.file}
+              d={d}
+              usedBy={practicals
+                .filter((p) => p.dataset?.file === d.file)
+                .map((p) => `${p.n} ${p.slug}`)
+                .join(", ")}
+            />
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

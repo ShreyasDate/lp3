@@ -1,4 +1,4 @@
-import { findPractical, getCode, groups, practicals, type Group, type Practical } from "@/data/practicals";
+import { datasets, findPractical, getCode, groups, practicals, type Group, type Practical } from "@/data/practicals";
 
 const WIDTH = 78;
 
@@ -36,6 +36,7 @@ export function listText(host: string) {
     `  curl ${host}/<n>        code only, also copied to clipboard`,
     `  curl ${host}/<n>/viva   steps to run + viva questions`,
     `  curl ${host}/ps         full problem statements`,
+    `  curl ${host}/data       datasets (CSV files) and how to download them`,
     `  <n> can also be the short name, e.g. curl ${host}/fib`,
     "",
   );
@@ -54,9 +55,33 @@ export function psText() {
   return out.join("\n");
 }
 
-export function vivaText(p: Practical) {
-  const out: string[] = ["", `  ${p.n}  ${p.slug} · ${p.lang}`, `  ${wrap(p.ps, 2)}`, "", "  STEPS"];
+export function dataText(host: string) {
+  const out: string[] = ["", "  LP-III datasets", ""];
+  for (const d of datasets) {
+    const users = practicals.filter((p) => p.dataset?.file === d.file).map((p) => `${p.n} ${p.slug}`);
+    out.push(`  ${d.file}  ·  ${d.rows} rows × ${d.cols} columns  ·  used by ${users.join(", ")}`);
+    out.push(`    ${wrap(d.about, 4)}`);
+    if (d.note) out.push(`    ${wrap(d.note, 4)}`);
+    out.push(`    curl -O ${host}/data/${d.file}`, "");
+  }
+  out.push("  -O saves the file with its own name in the current folder.", "");
+  return out.join("\n");
+}
+
+export function vivaText(p: Practical, host: string) {
+  const out: string[] = ["", `  ${p.n}  ${p.slug} · ${p.lang}`, `  ${wrap(p.ps, 2)}`, ""];
+  if (p.dataset) {
+    const d = p.dataset;
+    out.push("  DATASET", `  ${d.file} · ${d.rows} rows × ${d.cols} columns`, `  ${wrap(d.about, 2)}`);
+    if (d.note) out.push(`  ${wrap(d.note, 2)}`);
+    out.push(`  Download: curl -O ${host}/data/${d.file}`, "");
+  }
+  out.push("  STEPS");
   p.steps.forEach((s, i) => out.push(`  ${pad(i + 1)}. ${wrap(s, 6)}`));
+  if (p.output.length) {
+    out.push("", "  EXPECTED OUTPUT");
+    p.output.forEach((s) => out.push(`   - ${wrap(s, 5)}`));
+  }
   out.push("", "  VIVA");
   p.viva.forEach(([q, a], i) => {
     out.push("", `  Q${i + 1}. ${wrap(q, 6, 6)}`, `      ${wrap(a, 6)}`);
@@ -75,10 +100,11 @@ export function resolve(path: string[], host: string): { status: number; body: s
   const [first, second, ...rest] = path;
   if (!first) return { status: 200, body: listText(host) };
   if (rest.length === 0 && !second && first.toLowerCase() === "ps") return { status: 200, body: psText() };
+  if (rest.length === 0 && !second && first.toLowerCase() === "data") return { status: 200, body: dataText(host) };
   const p = findPractical(first);
   if (p && rest.length === 0) {
     if (!second) return { status: 200, body: codeText(p) };
-    if (second.toLowerCase() === "viva") return { status: 200, body: vivaText(p) };
+    if (second.toLowerCase() === "viva") return { status: 200, body: vivaText(p, host) };
   }
   return { status: 404, body: `\n  Not found. Run: curl ${host}\n\n` };
 }

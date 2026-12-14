@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/copy-button";
 import { CurlHint } from "@/components/curl-hint";
+import { DatasetCard } from "@/components/dataset-card";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons";
 import { fileName, findPractical, getCode, getCodeHtml, groups, practicals } from "@/data/practicals";
 
@@ -84,6 +85,17 @@ export default async function PracticalPage({ params }: PageProps<"/[id]">) {
         />
       </div>
 
+      {p.dataset && (
+        <section aria-labelledby="dataset" className="mt-14">
+          <h2 id="dataset" className="text-[18px] font-semibold tracking-[-0.01em]">
+            Dataset
+          </h2>
+          <div className="mt-4">
+            <DatasetCard d={p.dataset} />
+          </div>
+        </section>
+      )}
+
       <section aria-labelledby="steps" className="mt-14">
         <h2 id="steps" className="text-[18px] font-semibold tracking-[-0.01em]">
           Steps to run
@@ -97,6 +109,24 @@ export default async function PracticalPage({ params }: PageProps<"/[id]">) {
           ))}
         </ol>
       </section>
+
+      {p.output.length > 0 && (
+        <section aria-labelledby="output" className="mt-14">
+          <h2 id="output" className="text-[18px] font-semibold tracking-[-0.01em]">
+            Expected output
+          </h2>
+          <ul className="mt-4 space-y-2.5">
+            {p.output.map((s, i) => (
+              <li key={i} className="flex gap-3 text-[15px] leading-6">
+                <span className="w-5 shrink-0 text-right text-faint" aria-hidden>
+                  –
+                </span>
+                <span className="text-pretty">{s}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section aria-labelledby="viva" className="mt-14 scroll-mt-8">
         <h2 id="viva" className="text-[18px] font-semibold tracking-[-0.01em]">

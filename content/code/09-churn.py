@@ -1,9 +1,13 @@
 import pandas as pd
+import tensorflow as tf
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score, confusion_matrix
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Input, Dense, Dropout
+from tensorflow.keras.callbacks import EarlyStopping
+
+tf.keras.utils.set_random_seed(42)
 
 df = pd.read_csv("Churn_Modelling.csv")
 print(df.head())
@@ -42,6 +46,7 @@ base = build_model([6], 0)
 base.fit(X_train, y_train, epochs=20, batch_size=32, verbose=0)
 evaluate(base, "Base model")
 
-improved = build_model([32, 16], 0.2)
-improved.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.1, verbose=0)
+improved = build_model([64, 32], 0.3)
+early_stop = EarlyStopping(monitor="val_loss", patience=10, restore_best_weights=True)
+improved.fit(X_train, y_train, epochs=100, batch_size=32, validation_split=0.1, callbacks=[early_stop], verbose=0)
 evaluate(improved, "Improved model")

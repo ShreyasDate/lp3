@@ -1,4 +1,7 @@
 import { code, codeHtml } from "./code.generated";
+import { datasetFor, datasets, outputs, type Dataset } from "./extra";
+
+export { datasets, type Dataset };
 
 export type Group = "daa" | "ml" | "bt";
 export type Kind = "code" | "steps" | "notes";
@@ -14,6 +17,8 @@ export type Practical = {
   source: "list" | "pdf" | "syllabus";
   steps: string[];
   viva: [string, string][];
+  dataset?: Dataset;
+  output: string[];
 };
 
 export const groups: Record<Group, { name: string; full: string }> = {
@@ -22,7 +27,7 @@ export const groups: Record<Group, { name: string; full: string }> = {
   bt: { name: "Blockchain", full: "Blockchain Technology" },
 };
 
-const list: Practical[] = [
+const raw: Omit<Practical, "output" | "dataset">[] = [
   {
     n: 1,
     slug: "fib",
@@ -35,8 +40,7 @@ const list: Practical[] = [
     steps: [
       "Save as fib.py",
       "Run: python3 fib.py",
-      "Enter the number of terms, e.g. 6",
-      "Output: the series printed both ways, the loop steps (n) and the recursive function calls (grows like 2^n)",
+      "Enter the number of terms, e.g. 6"
     ],
     viva: [
       ["What is the Fibonacci series?", "Each term is the sum of the previous two: 0, 1, 1, 2, 3, 5… F(n) = F(n-1) + F(n-2)."],
@@ -50,7 +54,7 @@ const list: Practical[] = [
       ["Recurrence relation of recursive Fibonacci?", "T(n) = T(n-1) + T(n-2) + c, which solves to O(2^n)."],
       ["What does the 'Function calls' count show?", "How many times the recursive function ran. It grows exponentially, proving O(2^n)."],
       ["Iteration vs recursion?", "Iteration uses a loop and constant memory. Recursion is shorter to write but uses stack memory for every call."],
-      ["What happens if n is very large in recursion?", "It becomes very slow, and very deep recursion can hit Python's recursion limit (1000)."],
+      ["What happens if n is very large in recursion?", "It becomes very slow, and very deep recursion can hit Python's recursion limit (1000)."]
     ],
   },
   {
@@ -65,8 +69,7 @@ const list: Practical[] = [
     steps: [
       "Save as huffman.py",
       "Run: python3 huffman.py",
-      "Output: each character with its Huffman code, e.g. a -> 0000 … g -> 11",
-      "To use other data, change the chars and freq lists",
+      "To use other data, change the chars and freq lists"
     ],
     viva: [
       ["What is Huffman coding?", "A lossless compression method. Frequent characters get short codes, rare characters get long codes."],
@@ -79,7 +82,7 @@ const list: Practical[] = [
       ["Is Huffman coding lossy or lossless?", "Lossless. The original data is fully recovered."],
       ["Fixed-length vs variable-length codes?", "Fixed gives every character the same bits (ASCII = 8). Variable gives fewer bits to frequent characters, saving space."],
       ["Which character gets the longest code?", "The least frequent one, because it is merged first and ends up deepest in the tree."],
-      ["Where is Huffman coding used?", "ZIP/GZIP (DEFLATE), JPEG, PNG and MP3."],
+      ["Where is Huffman coding used?", "ZIP/GZIP (DEFLATE), JPEG, PNG and MP3."]
     ],
   },
   {
@@ -94,8 +97,7 @@ const list: Practical[] = [
     steps: [
       "Save as fknapsack.py",
       "Run: python3 fknapsack.py",
-      "Sample input: 3 items, values 60 100 120, weights 10 20 30, capacity 50",
-      "Output: maximum value 240.0 and fractions [1, 1, 0.666…]",
+      "Sample input: 3 items, values 60 100 120, weights 10 20 30, capacity 50"
     ],
     viva: [
       ["What is the fractional knapsack problem?", "Fill a bag of fixed capacity with items to get maximum value, and items may be broken into parts."],
@@ -107,7 +109,7 @@ const list: Practical[] = [
       ["What is the greedy method?", "Make the best local choice at each step, hoping it leads to the best overall answer."],
       ["What does the fractions list mean?", "1 = whole item taken, 0 = not taken, a decimal = that part of the item taken."],
       ["Work out the sample.", "Ratios 6, 5, 4. Take item 1 (60) and item 2 (100), 20 kg left, take 20/30 of item 3 (80). Total 240."],
-      ["Real-life example?", "Loading divisible goods like grain, oil or gold dust into a truck."],
+      ["Real-life example?", "Loading divisible goods like grain, oil or gold dust into a truck."]
     ],
   },
   {
@@ -122,8 +124,7 @@ const list: Practical[] = [
     steps: [
       "Save as quicksort.py",
       "Run: python3 quicksort.py",
-      "Enter 10 to see the sorted array, or 1000 to compare comparisons and time",
-      "Output: comparisons and time for both variants on random input and on sorted input (worst case)",
+      "Enter 10 to see the sorted array, or 1000 to compare comparisons and time"
     ],
     viva: [
       ["What is quick sort?", "Divide and conquer: pick a pivot, put smaller elements left and larger right, then sort both sides recursively."],
@@ -138,7 +139,7 @@ const list: Practical[] = [
       ["Is quick sort stable? In-place?", "Not stable. It is in-place."],
       ["Which partition scheme is used?", "Lomuto: pivot is the last element, i marks the end of the 'smaller than pivot' part."],
       ["Quick sort vs merge sort?", "Quick sort is in-place and usually faster in practice. Merge sort is stable and always O(n log n) but needs O(n) extra space."],
-      ["Why sys.setrecursionlimit(10000)?", "In the worst case the recursion depth reaches n, and Python's default limit is 1000."],
+      ["Why sys.setrecursionlimit(10000)?", "In the worst case the recursion depth reaches n, and Python's default limit is 1000."]
     ],
   },
   {
@@ -154,8 +155,7 @@ const list: Practical[] = [
       "Save as nqueens.cpp",
       "Compile: g++ nqueens.cpp -o nqueens",
       "Run: ./nqueens",
-      "Enter the first queen's row and column, e.g. 0 0",
-      "Output: 8×8 matrix, 1 = queen, 0 = empty",
+      "Enter the first queen's row and column, e.g. 0 0"
     ],
     viva: [
       ["What is the N-Queens problem?", "Place N queens on an N×N board so no two attack each other: no shared row, column or diagonal."],
@@ -168,7 +168,7 @@ const list: Practical[] = [
       ["For which N is there no solution?", "N = 2 and N = 3."],
       ["Backtracking vs brute force?", "Brute force tries every full placement. Backtracking stops a path as soon as it becomes invalid (pruning)."],
       ["What is a state space tree?", "A tree of all partial solutions. Backtracking does a DFS on it and cuts dead branches."],
-      ["Other backtracking problems?", "Sudoku, graph colouring, sum of subsets, Hamiltonian cycle."],
+      ["Other backtracking problems?", "Sudoku, graph colouring, sum of subsets, Hamiltonian cycle."]
     ],
   },
   {
@@ -183,8 +183,7 @@ const list: Practical[] = [
     steps: [
       "Save as knapsack01.py",
       "Run: python3 knapsack01.py",
-      "Sample input: 4 items, values 1 2 5 6, weights 2 3 4 5, capacity 8",
-      "Output: maximum value 8, items selected [2, 4]",
+      "Sample input: 4 items, values 1 2 5 6, weights 2 3 4 5, capacity 8"
     ],
     viva: [
       ["What is the 0/1 knapsack problem?", "Each item is taken fully (1) or not at all (0), to get maximum value within the capacity."],
@@ -195,7 +194,7 @@ const list: Practical[] = [
       ["How are the selected items found?", "Trace back from dp[n][W]: if a cell differs from the cell above it, that item was taken."],
       ["What is branch and bound?", "Explore the decision tree, compute an upper bound for each node (using fractional knapsack) and cut nodes that cannot beat the best so far."],
       ["Example where greedy fails?", "Capacity 50, items (10 kg, 60), (20 kg, 100), (30 kg, 120). Greedy by ratio gives 160, the optimum is 220."],
-      ["What is dynamic programming?", "Solve each subproblem once, store the answer in a table, and reuse it."],
+      ["What is dynamic programming?", "Solve each subproblem once, store the answer in a table, and reuse it."]
     ],
   },
   {
@@ -208,11 +207,10 @@ const list: Practical[] = [
     source: "list",
     ps: "Predict the price of the Uber ride from a given pickup point to the agreed drop-off location. Perform following tasks: 1. Pre-process the dataset. 2. Identify outliers. 3. Check the correlation. 4. Implement linear regression and random forest regression models. Evaluate the models and compare their respective scores like R2, RMSE, etc.",
     steps: [
-      "Download uber.csv from kaggle.com/datasets/yasserh/uber-fares-dataset and keep it in the same folder",
+      "Get uber.csv: curl -O lp3-nine.vercel.app/data/uber.csv (or download it from Kaggle) and keep it in the same folder as the code",
       "Install: pip install pandas numpy matplotlib seaborn scikit-learn",
       "Run in Jupyter Notebook (best for plots), or python3 uber.py and close each plot window to continue",
-      "Random forest on ~200,000 rows takes 1–3 minutes",
-      "Output: box plots, correlation heatmap, then R2 and RMSE for both models",
+      "Random forest on ~200,000 rows takes 10 seconds to 2 minutes, depending on the PC"
     ],
     viva: [
       ["What type of problem is this?", "Regression, because fare is a continuous number."],
@@ -228,7 +226,7 @@ const list: Practical[] = [
       ["What is RMSE?", "Root of the mean squared error: the typical prediction error, in dollars."],
       ["Which model is better?", "Usually random forest: higher R2 and lower RMSE, because it captures non-linear patterns."],
       ["Why split into train and test?", "To check the model on data it has never seen. Here 80% train, 20% test."],
-      ["What is overfitting?", "The model memorizes the training data, scores well on it but poorly on new data."],
+      ["What is overfitting?", "The model memorizes the training data, scores well on it but poorly on new data."]
     ],
   },
   {
@@ -241,11 +239,10 @@ const list: Practical[] = [
     source: "list",
     ps: "Classify the email using the binary classification method. Email Spam detection has two states: a) Normal State – Not Spam, b) Abnormal State – Spam. Use K-Nearest Neighbors and Support Vector Machine for classification. Analyze their performance.",
     steps: [
-      "Download emails.csv from kaggle.com/datasets/balaka18/email-spam-classification-dataset-csv into the same folder",
+      "Get emails.csv: curl -O lp3-nine.vercel.app/data/emails.csv (or download it from Kaggle) and keep it in the same folder as the code",
       "Install: pip install pandas scikit-learn",
       "Run: python3 spam.py (or Jupyter)",
-      "SVM on 5172 emails × 3000 words can take about a minute",
-      "Output: accuracy, confusion matrix and precision/recall/F1 for KNN and SVM",
+      "SVM on 3000 word columns can take up to a minute"
     ],
     viva: [
       ["What is binary classification?", "Predicting one of two classes. Here spam (1) or not spam (0)."],
@@ -260,7 +257,7 @@ const list: Practical[] = [
       ["What is F1 score?", "The harmonic mean of precision and recall."],
       ["Which performed better?", "Usually SVM. KNN struggles with thousands of features (curse of dimensionality)."],
       ["How do you choose K?", "Try several values and pick the one with the lowest error. Odd K avoids ties."],
-      ["Why is KNN called a lazy learner?", "It does no training. It stores the data and does all the work at prediction time."],
+      ["Why is KNN called a lazy learner?", "It does no training. It stores the data and does all the work at prediction time."]
     ],
   },
   {
@@ -273,11 +270,10 @@ const list: Practical[] = [
     source: "list",
     ps: "Given a bank customer, build a neural network-based classifier that can determine whether they will leave or not in the next 6 months. Dataset: 10,000 sample points with 14 distinct features such as CustomerId, CreditScore, Geography, Gender, Age, Tenure, Balance, etc. Perform following steps: 1. Read the dataset. 2. Distinguish the feature and target set and divide the data set into training and test sets. 3. Normalize the train and test data. 4. Initialize and build the model. Identify the points of improvement and implement the same. Print the accuracy score and confusion matrix.",
     steps: [
-      "Download Churn_Modelling.csv from kaggle.com/barelydedicated/bank-customer-churn-modeling into the same folder",
+      "Get Churn_Modelling.csv: curl -O lp3-nine.vercel.app/data/Churn_Modelling.csv (or download it from Kaggle) and keep it in the same folder as the code",
       "Install: pip install pandas scikit-learn tensorflow",
       "If tensorflow will not install, your Python is too new: use Google Colab (TensorFlow is already there) and upload the CSV",
-      "Run: python3 churn.py (or Jupyter). Training takes 1–3 minutes",
-      "Output: accuracy and confusion matrix for the base model and the improved model",
+      "Run: python3 churn.py (or Jupyter). Training takes 1–3 minutes"
     ],
     viva: [
       ["What is the problem?", "Binary classification: will the customer leave the bank (Exited = 1) or stay (0)."],
@@ -291,9 +287,11 @@ const list: Practical[] = [
       ["ReLU and sigmoid?", "ReLU = max(0, x), used in hidden layers. Sigmoid squashes output to 0–1, read as the probability of leaving."],
       ["Loss and optimizer used?", "Binary cross-entropy loss and the Adam optimizer (adaptive learning rate)."],
       ["Epoch and batch size?", "Epoch = one full pass over the training data. Batch size = samples used per weight update (32)."],
-      ["What improvements were implemented?", "More neurons and a second hidden layer, Dropout, more epochs and a validation split."],
+      ["What improvements were implemented?", "Two bigger hidden layers (64, 32), Dropout 0.3, up to 100 epochs with a validation split, and EarlyStopping."],
+      ["What is EarlyStopping?", "Stops training when validation loss stops improving for 10 epochs and keeps the best weights, which prevents overfitting."],
+      ["Why set_random_seed(42)?", "Neural network weights start random. A fixed seed gives the same result on every run."],
       ["What is Dropout?", "Randomly switches off some neurons during training so the model does not overfit."],
-      ["Why is accuracy alone not enough?", "The data is imbalanced (about 80% stay). The confusion matrix shows how many leavers were missed."],
+      ["Why is accuracy alone not enough?", "The data is imbalanced (about 80% stay). The confusion matrix shows how many leavers were missed."]
     ],
   },
   {
@@ -308,8 +306,7 @@ const list: Practical[] = [
     steps: [
       "Install: pip install numpy matplotlib",
       "Run: python3 gradient.py",
-      "Output: x for every iteration, converging to −3 after about 571 iterations",
-      "A plot shows the curve and the red path of x values",
+      "A plot shows the curve and the red path of x values"
     ],
     viva: [
       ["What is gradient descent?", "An iterative method that moves step by step opposite to the slope to reach a minimum."],
@@ -321,7 +318,7 @@ const list: Practical[] = [
       ["Why move in the negative gradient direction?", "The gradient points uphill. The negative gradient points downhill, toward the minimum."],
       ["Local vs global minimum?", "Local is lowest in its neighbourhood, global is lowest overall. (x+3)² is convex, so its local minimum is also global."],
       ["Where is gradient descent used in ML?", "To minimize the loss when training linear regression, logistic regression and neural networks."],
-      ["Types of gradient descent?", "Batch (all data per step), stochastic (one sample per step), mini-batch (a small batch per step)."],
+      ["Types of gradient descent?", "Batch (all data per step), stochastic (one sample per step), mini-batch (a small batch per step)."]
     ],
   },
   {
@@ -334,10 +331,9 @@ const list: Practical[] = [
     source: "list",
     ps: "Implement K-Nearest Neighbors algorithm on diabetes.csv dataset. Compute confusion matrix, accuracy, error rate, precision and recall on the given dataset.",
     steps: [
-      "Download diabetes.csv from kaggle.com/datasets/abdallamahgoub/diabetes into the same folder",
+      "Get diabetes.csv: curl -O lp3-nine.vercel.app/data/diabetes.csv (or download it from Kaggle) and keep it in the same folder as the code",
       "Install: pip install pandas numpy scikit-learn",
-      "Run: python3 knn.py",
-      "Output: confusion matrix, accuracy, error rate, precision and recall",
+      "Run: python3 knn.py"
     ],
     viva: [
       ["Steps of KNN?", "Choose K, compute the distance from the new point to every training point, take the K nearest, majority vote."],
@@ -351,7 +347,7 @@ const list: Practical[] = [
       ["Why an odd K?", "To avoid ties in a two-class vote."],
       ["Why scale the data?", "KNN uses distance, so large-range columns like Insulin would dominate."],
       ["Type I and Type II error?", "Type I = false positive. Type II = false negative."],
-      ["Why is KNN non-parametric and lazy?", "It assumes nothing about the data's shape and does not train. It just stores the data."],
+      ["Why is KNN non-parametric and lazy?", "It assumes nothing about the data's shape and does not train. It just stores the data."]
     ],
   },
   {
@@ -364,10 +360,9 @@ const list: Practical[] = [
     source: "list",
     ps: "Implement K-Means clustering/ hierarchical clustering on sales_data_sample.csv dataset. Determine the number of clusters using the elbow method.",
     steps: [
-      "Download sales_data_sample.csv from kaggle.com/datasets/kyanyoga/sample-sales-data into the same folder",
+      "Get sales_data_sample.csv: curl -O lp3-nine.vercel.app/data/sales_data_sample.csv (or download it from Kaggle) and keep it in the same folder as the code",
       "Install: pip install pandas matplotlib scikit-learn",
-      "Run: python3 kmeans.py (or Jupyter)",
-      "Output: elbow plot (pick k where the curve bends, about 3), cluster sizes, scatter plot of clusters",
+      "Run: python3 kmeans.py (or Jupyter)"
     ],
     viva: [
       ["What is clustering?", "Unsupervised learning: grouping similar points together without any labels."],
@@ -381,7 +376,7 @@ const list: Practical[] = [
       ["What is hierarchical clustering?", "It merges the closest clusters step by step into a tree (dendrogram). You don't need k in advance."],
       ["K-means vs hierarchical?", "K-means is fast but needs k. Hierarchical gives a dendrogram but is slow (O(n²) or more)."],
       ["Limitations of K-means?", "Needs k, sensitive to outliers and starting centroids, assumes round clusters."],
-      ["Supervised vs unsupervised?", "Supervised learns from labelled data. Unsupervised finds structure in data with no labels."],
+      ["Supervised vs unsupervised?", "Supervised learns from labelled data. Unsupervised finds structure in data with no labels."]
     ],
   },
   {
@@ -395,7 +390,7 @@ const list: Practical[] = [
     ps: "Installation of MetaMask and study spending Ether per transaction.",
     steps: [
       "No code: the numbered steps are the practical itself, do them in Chrome",
-      "Show the examiner the confirmed transaction and its fee on Etherscan",
+      "Show the examiner the confirmed transaction and its fee on Etherscan"
     ],
     viva: [
       ["What is MetaMask?", "A browser extension and mobile crypto wallet for Ethereum that also connects websites (dApps) to the blockchain."],
@@ -409,7 +404,7 @@ const list: Practical[] = [
       ["What is a testnet?", "A practice Ethereum network (Sepolia) whose ETH has no real value."],
       ["What is a faucet?", "A website that gives free test ETH on a testnet."],
       ["What is Etherscan?", "A block explorer: a website to look up any transaction, address or block."],
-      ["Ether spent per transaction?", "The amount sent plus the transaction fee."],
+      ["Ether spent per transaction?", "The amount sent plus the transaction fee."]
     ],
   },
   {
@@ -423,7 +418,7 @@ const list: Practical[] = [
     ps: "Create your own wallet using Metamask for crypto transactions.",
     steps: [
       "No code: the numbered steps are the practical itself, do them in Chrome",
-      "Show the examiner both accounts, the confirmed transfer and its details on Etherscan",
+      "Show the examiner both accounts, the confirmed transfer and its details on Etherscan"
     ],
     viva: [
       ["What is a crypto wallet?", "Software that stores your private keys and signs transactions. The coins themselves stay on the blockchain."],
@@ -435,7 +430,7 @@ const list: Practical[] = [
       ["Seed phrase vs private key?", "The seed phrase generates all accounts in the wallet. A private key controls only one account."],
       ["How do you receive crypto?", "Share your public address or QR code. Never share the private key or phrase."],
       ["When is a transaction confirmed?", "When a validator includes it in a block that gets added to the chain."],
-      ["What is Import account?", "Adding an existing account to MetaMask using its private key."],
+      ["What is Import account?", "Adding an existing account to MetaMask using its private key."]
     ],
   },
   {
@@ -454,7 +449,7 @@ const list: Practical[] = [
       "Deposit: set VALUE to 1 Ether (above the Deploy button) > click deposit",
       "Show balance: click getBalance (shown in wei: 1 Ether = 10^18 wei)",
       "Withdraw: enter 500000000000000000 (0.5 Ether) next to withdraw > click > getBalance again",
-      "Open a transaction in the Remix terminal to see gas, transaction cost and execution cost",
+      "Open a transaction in the Remix terminal to see gas, transaction cost and execution cost"
     ],
     viva: [
       ["What is a smart contract?", "A program stored on the blockchain that runs automatically when called. Nobody can change it after deployment."],
@@ -468,7 +463,7 @@ const list: Practical[] = [
       ["What is wei?", "The smallest unit of Ether. 1 Ether = 10^18 wei."],
       ["Remix VM vs Injected Provider?", "Remix VM is a fake chain in the browser. Injected Provider uses MetaMask to deploy on a real network like Sepolia."],
       ["What is the EVM?", "The Ethereum Virtual Machine, which runs compiled contract bytecode on every node."],
-      ["What does pragma solidity ^0.8.0 mean?", "Compile with version 0.8.0 or newer but below 0.9.0."],
+      ["What does pragma solidity ^0.8.0 mean?", "Compile with version 0.8.0 or newer but below 0.9.0."]
     ],
   },
   {
@@ -487,7 +482,7 @@ const list: Practical[] = [
       "addStudent: enter 1, \"Amit\", 90 > transact",
       "getStudent: enter 0 > call. getCount shows the number of students",
       "Fallback: under Low level interactions put CALLDATA 0x1234 > Transact. The Received event shows in the logs",
-      "Observe gas: expand the transaction in the Remix terminal > gas, transaction cost, execution cost. On Sepolia also see the fee in MetaMask / Etherscan",
+      "Observe gas: expand the transaction in the Remix terminal > gas, transaction cost, execution cost. On Sepolia also see the fee in MetaMask / Etherscan"
     ],
     viva: [
       ["What is a struct?", "A custom data type that groups related fields. Here rollNo, name and marks."],
@@ -501,7 +496,7 @@ const list: Practical[] = [
       ["Transaction cost vs execution cost?", "Transaction cost = full gas for sending the transaction. Execution cost = gas for running the code only."],
       ["Why does getStudent cost no gas?", "It is a view function called locally, so no transaction is created."],
       ["Why does addStudent cost gas?", "It changes blockchain state (storage), so it must be mined in a transaction."],
-      ["What is the SPDX line?", "A license identifier. The compiler warns if it is missing."],
+      ["What is the SPDX line?", "A license identifier. The compiler warns if it is missing."]
     ],
   },
   {
@@ -515,7 +510,7 @@ const list: Practical[] = [
     ps: "Write a survey report on types of Blockchains and its real time use cases.",
     steps: [
       "No code: the notes are the report content",
-      "Write it as: introduction, four types with examples, comparison table, use cases, conclusion",
+      "Write it as: introduction, four types with examples, comparison table, use cases, conclusion"
     ],
     viva: [
       ["What is a blockchain?", "A distributed, append-only ledger. Each block stores the previous block's hash, so past data cannot be changed secretly."],
@@ -529,10 +524,25 @@ const list: Practical[] = [
       ["Why is blockchain immutable?", "Changing one block changes its hash, which breaks every block after it, and the majority of nodes reject it."],
       ["Real-time use cases?", "Payments (Ripple), supply chain (Walmart + IBM Food Trust), health records, e-voting, digital identity, land records, NFTs."],
       ["What is a smart contract?", "Code on the blockchain that runs automatically when its conditions are met."],
-      ["What is a hash?", "A fixed-size fingerprint of data (SHA-256). Any change in the data gives a completely different hash."],
+      ["What is a hash?", "A fixed-size fingerprint of data (SHA-256). Any change in the data gives a completely different hash."]
     ],
   },
 ];
+
+const plotSlugs = new Set(["uber", "gradient", "kmeans"]);
+const plotViva: [string, string] = [
+  "Why does a graph window open and the program pause?",
+  "plt.show() opens each graph in a window and waits until you close it. In Jupyter the graph shows inside the notebook instead.",
+];
+
+const list: Practical[] = raw.map((p) => {
+  const dataset = datasets.find((d) => d.file === datasetFor[p.slug]);
+  const viva: [string, string][] = dataset
+    ? [[`Which dataset is used?`, `${dataset.file}: ${dataset.rows} rows × ${dataset.cols} columns. ${dataset.about}.`], ...p.viva]
+    : p.viva;
+  if (plotSlugs.has(p.slug)) viva.push(plotViva);
+  return { ...p, viva, dataset, output: outputs[p.slug] ?? [] };
+});
 
 export const practicals = list;
 
