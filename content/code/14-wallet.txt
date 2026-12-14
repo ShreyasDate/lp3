@@ -1,0 +1,11 @@
+1. Install MetaMask from the Chrome Web Store (publisher metamask.io) and pin the fox icon.
+2. Get started > Create a new wallet > set a password.
+3. Back up the 12-word Secret Recovery Phrase and confirm it. Never share it.
+4. Your wallet "Account 1" is ready with a public address 0x...
+5. Network menu > Show test networks > select Sepolia.
+6. Receive: click the address to copy it (or use the QR code). Paste it in a Sepolia faucet to get free test ETH.
+7. Add account > create "Account 2" (same recovery phrase, new address).
+8. Send: Account 1 > Send > paste Account 2 address > 0.01 ETH > Continue > check gas fee > Confirm.
+9. Wait for "Confirmed" in the Activity tab. Account 2 balance increases.
+10. Open the transaction on Etherscan: check From, To, Value, Gas Used, Gas Price, Transaction Fee, Block number.
+11. Optional: Account menu > Account details > Show private key (shows the key of one account). Import account lets you add an account using a private key.

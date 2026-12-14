@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg: oklch(0.985 0.002 95);
+  --surface: oklch(1 0 0);
+  --sunken: oklch(0.97 0.003 95);
+  --fg: oklch(0.21 0.006 95);
+  --muted: oklch(0.47 0.008 95);
+  --faint: oklch(0.6 0.008 95);
+  --ring: oklch(0.21 0.006 95 / 0.09);
+  --ring-strong: oklch(0.21 0.006 95 / 0.16);
+  --hover: oklch(0.21 0.006 95 / 0.035);
+  --daa: oklch(0.56 0.16 255);
+  --ml: oklch(0.58 0.14 160);
+  --bt: oklch(0.66 0.15 65);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-icon: cubic-bezier(0.2, 0, 0, 1);
+  color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: oklch(0.155 0.003 95);
+    --surface: oklch(0.195 0.004 95);
+    --sunken: oklch(0.175 0.003 95);
+    --fg: oklch(0.945 0.003 95);
+    --muted: oklch(0.72 0.006 95);
+    --faint: oklch(0.58 0.006 95);
+    --ring: oklch(1 0 0 / 0.08);
+    --ring-strong: oklch(1 0 0 / 0.14);
+    --hover: oklch(1 0 0 / 0.035);
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-hover: var(--hover);
+  --color-daa: var(--daa);
+  --color-ml: var(--ml);
+  --color-bt: var(--bt);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: oklch(0.56 0.16 255 / 0.22);
+}
+
+.surface {
+  background: var(--surface);
+  border: 1px solid transparent;
+  box-shadow:
+    0 0 0 1px var(--ring),
+    0 1px 2px oklch(0 0 0 / 0.04),
+    0 2px 6px oklch(0 0 0 / 0.02);
+}
+
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .shiki,
+  .shiki span {
+    color: var(--shiki-dark);
+  }
+}
+
+.shiki {
+  background: transparent !important;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 16px 20px 20px;
+  overflow-x: auto;
+  tab-size: 4;
+  font-variant-ligatures: none;
+}
+
+.press {
+  transition-property: scale, background-color, color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.press:not(:disabled):active {
+  scale: 0.96;
+}
+
+.icon-swap > * {
+  grid-area: 1 / 1;
+  transition-property: opacity, scale, filter;
+  transition-duration: 300ms;
+  transition-timing-function: var(--ease-icon);
+}
+
+.icon-swap > [data-hidden="true"] {
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-swap > * {
+    transition-property: opacity;
+  }
+  .icon-swap > [data-hidden="true"] {
+    scale: 1;
+    filter: none;
+  }
+  .press:not(:disabled):active {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 300ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 100ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: fade 300ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 100ms);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 12px;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) {
+  .card {
+    transition-property: box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+  .card:hover {
+    box-shadow:
+      0 0 0 1px var(--ring-strong),
+      0 1px 2px oklch(0 0 0 / 0.05),
+      0 4px 12px oklch(0 0 0 / 0.04);
+  }
 }

@@ -1,0 +1,15 @@
+1. Open Chrome > Chrome Web Store > search "MetaMask".
+2. Check the publisher is metamask.io (many downloads), then click "Add to Chrome".
+3. Click the puzzle icon in the toolbar and pin the MetaMask fox icon.
+4. Click "Get started", accept the terms, choose "Create a new wallet".
+5. Set a password (at least 8 characters).
+6. Click "Secure my wallet", reveal the 12-word Secret Recovery Phrase, write it down, then confirm the words in order.
+7. Wallet is created. "Account 1" shows a 0x... address and balance 0 ETH.
+8. Network menu (top left) > turn on "Show test networks" > select "Sepolia".
+9. Copy your address, open a Sepolia faucet (Google Cloud Web3 Faucet or sepoliafaucet.com), paste it and request test ETH.
+10. Account menu > "Add account" to create "Account 2". Copy its address.
+11. Switch to Account 1 > Send > paste Account 2 address > amount 0.01 > Continue.
+12. On the review screen note the estimated gas fee, then click Confirm.
+13. Activity tab > open the transaction > "View on block explorer" (Etherscan).
+14. Note: Gas Used (21,000 for a plain transfer), Gas Price (Gwei), Transaction Fee = Gas Used x Gas Price.
+15. Ether spent per transaction = amount sent + transaction fee.

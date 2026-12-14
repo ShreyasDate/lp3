@@ -1,0 +1,46 @@
+SURVEY REPORT: TYPES OF BLOCKCHAIN AND REAL-TIME USE CASES
+
+Blockchain: a distributed, append-only ledger. Records are grouped into blocks, each block holds the hash of the previous block, and copies are kept by many nodes, so data cannot be changed without everyone noticing.
+
+1. PUBLIC BLOCKCHAIN (permissionless)
+   - Anyone can join, read, write and validate.
+   - Fully decentralized and transparent; slower, uses PoW / PoS.
+   - Examples: Bitcoin, Ethereum, Litecoin.
+   - Use cases: cryptocurrency payments, DeFi, NFTs, public voting, crowdfunding.
+
+2. PRIVATE BLOCKCHAIN (permissioned)
+   - Controlled by one organization; only invited members join.
+   - Fast, private, but centralized.
+   - Examples: Hyperledger Fabric, R3 Corda (single org), MultiChain.
+   - Use cases: internal audit records, supply chain inside a company, banking ledgers.
+
+3. CONSORTIUM BLOCKCHAIN (federated)
+   - Controlled by a group of organizations together.
+   - Partly decentralized, faster than public, shared trust.
+   - Examples: R3 Corda (bank consortium), Energy Web Chain, IBM Food Trust.
+   - Use cases: inter-bank payments and settlements, trade finance, insurance claims.
+
+4. HYBRID BLOCKCHAIN
+   - Mix of private and public: data private, proof/verification public.
+   - Examples: XinFin (XDC), Dragonchain.
+   - Use cases: real estate, healthcare records, government records.
+
+COMPARISON
+   Type        Access        Speed    Decentralization  Example
+   Public      Anyone        Slow     Full              Bitcoin, Ethereum
+   Private     One org       Fast     Low               Hyperledger Fabric
+   Consortium  Group of orgs Fast     Partial           R3 Corda
+   Hybrid      Mixed         Medium   Partial           XinFin
+
+REAL-TIME USE CASES
+   - Finance: cross-border payments (Ripple), DeFi lending.
+   - Supply chain: track food from farm to shop (Walmart with IBM Food Trust).
+   - Healthcare: secure, shareable patient records.
+   - Voting: tamper-proof e-voting.
+   - Identity: self-sovereign digital ID.
+   - Real estate: land records and property transfer.
+   - NFTs and gaming: digital ownership of art and in-game items.
+   - Insurance: smart contracts that pay claims automatically.
+
+CONCLUSION
+   Public blockchains suit open, trustless systems; private and consortium blockchains suit businesses that need speed and privacy; hybrid blockchains combine both.
